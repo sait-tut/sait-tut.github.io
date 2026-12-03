@@ -167,6 +167,7 @@ details p{padding:0 0 22px;color:var(--ink2);max-width:760px}
 .ask ol{padding-left:22px;display:grid;gap:8px;color:var(--ink2);font-size:17px}
 footer{padding:28px 0;font-size:15px;color:var(--ink2);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .note{flex-basis:100%;font-size:13px}
 
 /* появление */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -216,6 +217,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .work:nth-child(even) .shots .phone{left:0}
 }
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+   ym(114859207, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114859207" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -531,6 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <span>Твой сайт тут — разработка вашего проекта</span>
     <span>Дмитрий, Петрозаводск</span>
+    <span class="note">Сайт собирает обезличенную статистику посещений через Яндекс Метрику.</span>
   </div>
 </footer>
 
@@ -543,6 +556,7 @@ const CONTACTS = {
 document.querySelectorAll('[data-c]').forEach(a => {
   const u = CONTACTS[a.dataset.c];
   if (u) a.href = u; else a.href = '#contact';
+  a.addEventListener('click', () => { if (window.ym) ym(114859207, 'reachGoal', 'click_' + a.dataset.c); });
 });
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
