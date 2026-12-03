@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sait-tut.github.io/sitemap.xml
